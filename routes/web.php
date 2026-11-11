@@ -33,28 +33,10 @@ Route::get('/sukses', function () {
     return view('pemilih.sukses');
 })->name('pemilih.sukses');
 
-// LOGIN ADMIN
-Route::get('/admin', [LoginAdminController::class, 'index'])
-    ->name('admin.login');
-
-Route::post('/admin/login', [LoginAdminController::class, 'login'])
-    ->name('admin.login.proses');
-
-// DASHBOARD ADMIN
-Route::get('/admin/dashboard', [AdminController::class, 'index'])
-    ->name('admin.dashboard');
-
-//DATA PEMILIH
-    Route::get('/admin/pemilih', [AdminController::class, 'dataPemilih'])
-    ->name('admin.pemilih');
-
-    //DATA CALON
-Route::get('/admin/calon', [AdminController::class, 'dataCalon'])
-    ->name('admin.calon');
-// HASIL VOTING
-Route::get('/admin/hasil', [HasilVotingController::class, 'index'])
-    ->name('admin.hasil');
-
-// LOGOUT ADMIN
-Route::post('/admin/logout', [LoginAdminController::class, 'logout'])
-    ->name('admin.logout');
+Route::middleware('admin')->group(function () {
+    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/pemilih', [AdminController::class, 'dataPemilih'])->name('admin.pemilih');
+    Route::get('/admin/calon', [AdminController::class, 'dataCalon'])->name('admin.calon');
+    Route::get('/admin/hasil', [HasilVotingController::class, 'index'])->name('admin.hasil');
+    Route::post('/admin/logout', [LoginAdminController::class, 'logout'])->name('admin.logout');
+});
