@@ -10,8 +10,8 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!session()->has('admin_id')) {
-            return redirect()->route('admin.login')
+        if (!session()->has('admin_username')) {
+            return redirect('/admin')
                 ->with('error', 'Silakan login sebagai admin terlebih dahulu!');
         }
 

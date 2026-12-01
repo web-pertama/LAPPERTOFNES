@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Http\Request;
 use App\Models\Admin;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class LoginAdminController extends Controller
 {
@@ -16,27 +16,31 @@ class LoginAdminController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'username' => 'required',
-            'password' => 'required',
+            'username' => 'required|string',
+            'password' => 'required|string',
         ]);
 
         $admin = Admin::where('username', $request->username)->first();
 
         if (!$admin || !Hash::check($request->password, $admin->password)) {
-            return back()->with('error', 'Username atau password salah!');
+            return back()->withErrors([
+                'login' => 'Username atau password salah.',
+            ]);
         }
 
-        session([
-            'admin_id' => $admin->id_admin,
-        ]);
+        $request->session()->regenerate();
 
-        return redirect()->route('admin.dashboard');
+        session(['admin_username' => $admin->username]);
+
+        return redirect('/admin/dashboard');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-        session()->forget('admin_id');
+        $request->session()->forget('admin_username');
 
-        return redirect()->route('admin.login');
+        $request->session()->regenerateToken();
+
+        return redirect('/admin');
     }
 }

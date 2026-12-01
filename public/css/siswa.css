@@ -1,0 +1,246 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #218653;
+    --green-dark: #176b40;
+    --green-light: #eaf5ee;
+    --background: #f5f8f6;
+    --white: #ffffff;
+    --text: #263b30;
+    --muted: #829188;
+    --border: #e6eee8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 45px;
+    letter-spacing: -0.7px;
+}
+
+.menu-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin: 0 12px 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #68776d;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 13px 14px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a:focus {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    border-top: 1px solid var(--border);
+}
+
+/* KONTEN UTAMA */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 82px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.topbar h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.topbar span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.content {
+    padding: 32px 35px;
+}
+
+/* KARTU */
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(35, 75, 48, 0.035);
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+/* TOMBOL */
+button,
+.btn {
+    display: inline-block;
+    border: none;
+    background: var(--green);
+    color: var(--white);
+    padding: 12px 19px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--green-dark);
+}
+
+/* FORM */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    background: white;
+    color: var(--text);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--green);
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+}
+.main-content,
+.content,
+.card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.content {
+    width: 100%;
+}
+
+.card {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .topbar span {
+        display: none;
+    }
+}
